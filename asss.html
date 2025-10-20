@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conditional Statements - Demo</title>
+  <style>
+    body {
+      font-family: system-ui, Segoe UI, Roboto, Arial;
+      margin: 20px
+    }
+
+    section {
+      margin-bottom: 18px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px
+    }
+
+    label {
+      display: block;
+      margin: 6px 0 2px
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      padding: 6px;
+      margin-right: 6px
+    }
+
+    .out {
+      display: block;
+      margin-top: 8px;
+      color: #064
+    }
+
+    .err {
+      color: #a00
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Conditional Statements — interactive examples</h2>
+
+  <section id="addr">
+    <strong>1. Lowercase address (on submit)</strong>
+    <form id="addrForm">
+      <label>Address:</label>
+      <input id="addrIn" type="text" placeholder="Enter address" />
+      <button type="submit">Lowercase & show</button>
+      <span id="addrOut" class="out"></span>
+    </form>
+  </section>
+
+  <section id="spaces">
+    <strong>2. Remove extra spaces</strong>
+    <label>Essay / Text:</label>
+    <textarea id="spacesIn" rows="3" cols="50" placeholder="Text with    extra   spaces"></textarea>
+    <button id="spacesBtn">Clean</button>
+    <span id="spacesOut" class="out"></span>
+  </section>
+
+  <section id="even">
+    <strong>3. Discount for even number of items</strong>
+    <label>Number of items:</label>
+    <input id="evenIn" type="number" min="0" />
+    <button id="evenBtn">Check</button>
+    <span id="evenOut" class="out"></span>
+  </section>
+
+  <section id="temp">
+    <strong>4. Temperature category</strong>
+    <label>Temperature (°C):</label>
+    <input id="tempIn" type="number" step="0.1" />
+    <button id="tempBtn">Categorize</button>
+    <span id="tempOut" class="out"></span>
+  </section>
+
+  <section id="bmi">
+    <strong>5. BMI calculator</strong>
+    <label>Weight (kg):</label><input id="w" type="number" step="0.1" />
+    <label>Height (m):</label><input id="h" type="number" step="0.01" />
+    <button id="bmiBtn">Compute BMI</button>
+    <span id="bmiOut" class="out"></span>
+  </section>
+
+  <section id="username">
+    <strong>6. Username validator (letters, numbers, underscores)</strong>
+    <label>Username:</label>
+    <input id="userIn" type="text" />
+    <button id="userBtn">Validate</button>
+    <span id="userOut" class="out"></span>
+  </section>
+
+  <section id="luggage">
+    <strong>7. Luggage weight category</strong>
+    <label>Weight (kg):</label>
+    <input id="lugIn" type="number" step="0.1" />
+    <button id="lugBtn">Check</button>
+    <span id="lugOut" class="out"></span>
+  </section>
+
+  <section id="email">
+    <strong>8. OAU email check</strong>
+    <label>Email:</label>
+    <input id="emailIn" type="email" />
+    <button id="emailBtn">Check</button>
+    <span id="emailOut" class="out"></span>
+  </section>
+
+  <section id="grade">
+    <strong>9. Grading system (0-100)</strong>
+    <label>Score:</label>
+    <input id="scoreIn" type="number" min="0" max="100" />
+    <button id="scoreBtn">Grade</button>
+    <span id="scoreOut" class="out"></span>
+  </section>
+
+  <section id="discount">
+    <strong>10. Final price after discount</strong>
+    <label>Amount (₦):</label>
+    <input id="amtIn" type="number" step="0.01" min="0" />
+    <button id="amtBtn">Compute</button>
+    <span id="amtOut" class="out"></span>
+  </section>
+
+  <section id="jamb">
+    <strong>11. JAMB eligibility by course</strong>
+    <label>Score (0-400):</label>
+    <input id="jambScore" type="number" min="0" max="400" />
+    <label>Course:</label>
+    <select id="jambCourse">
+      <option value="medicine">Medicine</option>
+      <option value="engineering">Engineering</option>
+      <option value="sciences">Sciences</option>
+      <option value="arts">Arts</option>
+    </select>
+    <button id="jambBtn">Check</button>
+    <span id="jambOut" class="out"></span>
+  </section>
+
+  <script>
+    // 1
+    function toLowercaseAddress(address) {
+      return (typeof address === 'string') ? address.toLowerCase() : address;
+    }
+
+    // 2
+    function removeExtraSpaces(text) {
+      if (typeof text !== 'string') return text;
+      return text.replace(/\s+/g, ' ').trim();
+    }
+
+    // 3
+    function discountForEvenItems(itemCount, evenDiscountPercent = 10) {
+      if (!Number.isFinite(itemCount) || itemCount < 0) return { discount: 0, message: 'Invalid count' };
+      const discount = (Math.floor(itemCount) % 2 === 0) ? evenDiscountPercent : 0;
+      return { discount, message: discount ? `Discount ${discount}%` : 'No discount' };
+    }
+
+    // 4
+    function categorizeTemperature(tempCelsius) {
+      if (typeof tempCelsius !== 'number' || isNaN(tempCelsius)) return 'Invalid';
+      if (tempCelsius < 19) return 'Cold';
+      if (tempCelsius >= 20 && tempCelsius <= 28) return 'Warm';
+      if (tempCelsius > 28) return 'Hot';
+      return 'Uncategorized'; // for values between 19 and 20
+    }
+
+    // 5
+    function calculateBMI(weightKg, heightMeters) {
+      if (!Number.isFinite(weightKg) || !Number.isFinite(heightMeters) || heightMeters <= 0) {
+        return { bmi: null, category: 'Invalid input' };
+      }
+      const bmi = +(weightKg / (heightMeters * heightMeters)).toFixed(1);
+      let category = '';
+      if (bmi < 18.5) category = 'Underweight';
+      else if (bmi < 25) category = 'Normal';
+      else if (bmi < 30) category = 'Overweight';
+      else category = 'Obese';
+      return { bmi, category };
+    }
+
+    // 6
+    function validateUsername(username) {
+      return typeof username === 'string' && /^[A-Za-z0-9_]+$/.test(username);
+    }
+
+    // 7
+    function luggageWeightCategory(weightKg) {
+      if (typeof weightKg !== 'number' || isNaN(weightKg)) return 'Invalid';
+      if (weightKg < 20) return 'Underweight';
+      if (weightKg <= 30) return 'Allowed';
+      return 'Overweight';
+    }
+
+    // 8
+    function isOAUEmail(email) {
+      return typeof email === 'string' && email.toLowerCase().endsWith('@oauife.edu.ng');
+    }
+
+    // 9
+    function gradeFromScore(score) {
+      if (typeof score !== 'number' || isNaN(score) || score < 0 || score > 100) return 'Invalid';
+      if (score >= 70) return 'A';
+      if (score >= 60) return 'B';
+      if (score >= 50) return 'C';
+      if (score >= 40) return 'D';
+      return 'F';
+    }
+
+    // 10
+    function finalPriceAfterDiscount(amount) {
+      if (typeof amount !== 'number' || isNaN(amount) || amount < 0) return { final: null, discountPercent: 0 };
+      let discountPercent = 0;
+      if (amount < 5000) discountPercent = 0;
+      else if (amount <= 10000) discountPercent = 5;
+      else if (amount <= 20000) discountPercent = 10;
+      else discountPercent = 15;
+      const final = +(amount * (1 - discountPercent / 100)).toFixed(2);
+      return { final, discountPercent };
+    }
+
+    // 11
+    function jambEligibility(score, course) {
+      if (typeof score !== 'number' || isNaN(score) || score < 0 || score > 400) return { eligible: false, reason: 'Invalid score' };
+      const thresholds = { medicine: 280, engineering: 250, sciences: 220, arts: 200 };
+      const key = ('' + course).trim().toLowerCase();
+      if (!(key in thresholds)) return { eligible: false, reason: 'Unknown course' };
+      return { eligible: score >= thresholds[key], required: thresholds[key] };
+    }
+
+    // UI wiring
+    document.getElementById('addrForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = document.getElementById('addrIn').value;
+      document.getElementById('addrOut').textContent = toLowercaseAddress(v);
+    });
+
+    document.getElementById('spacesBtn').addEventListener('click', () => {
+      const v = document.getElementById('spacesIn').value;
+      document.getElementById('spacesOut').textContent = removeExtraSpaces(v);
+    });
+
+    document.getElementById('evenBtn').addEventListener('click', () => {
+      const v = Number(document.getElementById('evenIn').value);
+      const r = discountForEvenItems(v);
+      document.getElementById('evenOut').textContent = r.message + (r.discount ? ` (${r.discount}%)` : '');
+    });
+
+    document.getElementById('tempBtn').addEventListener('click', () => {
+      const v = Number(document.getElementById('tempIn').value);
+      document.getElementById('tempOut').textContent = categorizeTemperature(v);
+    });
+
+    document.getElementById('bmiBtn').addEventListener('click', () => {
+      const w = Number(document.getElementById('w').value);
+      const h = Number(document.getElementById('h').value);
+      const r = calculateBMI(w, h);
+      document.getElementById('bmiOut').textContent = r.bmi ? `BMI ${r.bmi} — ${r.category}` : r.category;
+    });
+
+    document.getElementById('userBtn').addEventListener('click', () => {
+      const v = document.getElementById('userIn').value;
+      const ok = validateUsername(v);
+      document.getElementById('userOut').textContent = ok ? 'Valid' : 'Invalid (use letters, numbers, underscores only)';
+    });
+
+    document.getElementById('lugBtn').addEventListener('click', () => {
+      const v = Number(document.getElementById('lugIn').value);
+      document.getElementById('lugOut').textContent = luggageWeightCategory(v);
+    });
+
+    document.getElementById('emailBtn').addEventListener('click', () => {
+      const v = document.getElementById('emailIn').value;
+      document.getElementById('emailOut').textContent = isOAUEmail(v) ? 'Allowed' : 'Not allowed';
+    });
+
+    document.getElementById('scoreBtn').addEventListener('click', () => {
+      const v = Number(document.getElementById('scoreIn').value);
+      document.getElementById('scoreOut').textContent = gradeFromScore(v);
+    });
+
+    document.getElementById('amtBtn').addEventListener('click', () => {
+      const v = Number(document.getElementById('amtIn').value);
+      const r = finalPriceAfterDiscount(v);
+      if (r.final === null) document.getElementById('amtOut').textContent = 'Invalid amount';
+      else document.getElementById('amtOut').textContent = `Final ₦${r.final} (${r.discountPercent}% off)`;
+    });
+
+    document.getElementById('jambBtn').addEventListener('click', () => {
+      const s = Number(document.getElementById('jambScore').value);
+      const c = document.getElementById('jambCourse').value;
+      const r = jambEligibility(s, c);
+      document.getElementById('jambOut').textContent = r.eligible ? `Eligible (required ${r.required})` : `Not eligible${r.reason ? ' — ' + r.reason : ' (required ' + r.required + ')'}`;
+    });
+  </script>
+</body>
+
+</html>
